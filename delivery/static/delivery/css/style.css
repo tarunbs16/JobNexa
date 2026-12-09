@@ -1,0 +1,473 @@
+/* General Styling */
+
+.admin-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.admin-body * {
+  box-sizing: border-box;
+}
+
+/* Dashboard Layout */
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background-color: #0f172a;
+  color: white;
+  padding: 25px 20px;
+}
+
+.brand {
+  font-size: 30px;
+  color: white;
+  margin-bottom: 40px;
+}
+
+.sidebar-heading {
+  font-size: 12px;
+  color: #94a3b8;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 15px;
+  margin-bottom: 10px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+  background-color: #1e293b;
+  color: white;
+}
+
+.sidebar nav a.active {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* Main Content */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+/* Dashboard Header */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.dashboard-header span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Welcome Section */
+
+.welcome-section {
+  margin-bottom: 30px;
+}
+
+.welcome-section h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.welcome-section p {
+  color: #64748b;
+}
+
+/* Statistics Cards */
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  color: #64748b;
+  margin: 0;
+}
+
+.stat-card h2 {
+  font-size: 36px;
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+.companies-card {
+  border-left: 5px solid #2563eb;
+}
+
+.companies-card h2 {
+  color: #2563eb;
+}
+
+.jobs-card {
+  border-left: 5px solid #7c3aed;
+}
+
+.jobs-card h2 {
+  color: #7c3aed;
+}
+
+.active-card {
+  border-left: 5px solid #16a34a;
+}
+
+.active-card h2 {
+  color: #16a34a;
+}
+
+.closed-card {
+  border-left: 5px solid #dc2626;
+}
+
+.closed-card h2 {
+  color: #dc2626;
+}
+
+/* Dashboard Sections */
+
+.dashboard-section {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-section h2 {
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+/* Quick Action Buttons */
+
+.quick-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.primary-button {
+  display: inline-block;
+  background-color: #2563eb;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.primary-button:hover {
+  background-color: #1d4ed8;
+}
+
+.secondary-button {
+  display: inline-block;
+  border: 1px solid #2563eb;
+  color: #2563eb;
+  padding: 13px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.secondary-button:hover {
+  background-color: #eff6ff;
+}
+
+/* Recent Jobs Table */
+
+.table-container {
+  overflow-x: auto;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dashboard-table th {
+  background-color: #f8fafc;
+  color: #475569;
+  text-align: left;
+  padding: 15px;
+  font-size: 14px;
+}
+
+.dashboard-table td {
+  padding: 15px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.dashboard-table tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Job Status */
+
+.status-active {
+  background-color: #dcfce7;
+  color: #15803d;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.status-closed {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Manage Link */
+
+.manage-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.manage-link:hover {
+  text-decoration: underline;
+}
+
+/* Basic Responsive Design */
+
+@media (max-width: 1100px) {
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================
+   MANAGE COMPANIES PAGE
+================================== */
+
+/* Total Companies Card */
+
+.company-total {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 5px solid #2563eb;
+  margin-bottom: 30px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.company-total h3 {
+  color: #64748b;
+  font-size: 15px;
+  margin: 0;
+}
+
+.company-total h2 {
+  color: #2563eb;
+  font-size: 36px;
+  margin-top: 15px;
+  margin-bottom: 0;
+}
+
+/* Company Grid */
+
+.company-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+/* Individual Company Card */
+
+.company-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+  min-width: 0;
+}
+
+.company-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Company Header */
+
+.company-card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.company-card-header h2 {
+  font-size: 20px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.company-card-header p {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+/* Company Avatar */
+
+.company-avatar {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  background-color: #dbeafe;
+  color: #2563eb;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Company Statistics */
+
+.company-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.company-stat {
+  background-color: #f8fafc;
+  padding: 12px 5px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.company-stat h3 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.company-stat p {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 0;
+}
+
+.total-number {
+  color: #2563eb;
+}
+
+.active-number {
+  color: #16a34a;
+}
+
+.closed-number {
+  color: #dc2626;
+}
+
+/* View / Manage Button */
+
+.company-manage-button {
+  display: block;
+  background-color: #2563eb;
+  color: white;
+  padding: 13px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.company-manage-button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Responsive Company Cards */
+
+@media (max-width: 1350px) {
+  .company-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+
+  
+@media (max-width: 1000px) {
+  .company-grid {
+    grid-template-columns: 1fr;
+  }
+}

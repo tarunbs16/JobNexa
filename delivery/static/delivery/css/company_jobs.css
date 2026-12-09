@@ -1,0 +1,730 @@
+/* =========================================
+   GENERAL PAGE DESIGN
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.admin-body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+
+  background-color: #0f172a;
+  color: white;
+  padding: 30px 20px;
+}
+
+.sidebar .brand {
+  font-size: 30px;
+  color: white;
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+}
+
+.sidebar-heading {
+  color: #94a3b8;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: #cbd5e1;
+  font-size: 14px;
+  border-radius: 7px;
+  transition: 0.2s;
+}
+
+.sidebar nav a:hover {
+  background-color: #1e293b;
+  color: white;
+}
+
+.sidebar nav a.active {
+  background-color: #2563eb;
+  color: white;
+}
+
+.sidebar nav a:last-child {
+  margin-top: 25px;
+  color: #fca5a5;
+}
+
+.sidebar nav a:last-child:hover {
+  background-color: #991b1b;
+  color: white;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+}
+
+.main-content > h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 30px;
+}
+
+.main-content > p {
+  font-size: 17px;
+  font-weight: 600;
+  color: #334155;
+  margin: 25px 0 15px;
+}
+
+.main-content > br {
+  display: none;
+}
+
+/* =========================================
+   COMPANY STATISTICS
+========================================= */
+
+.company-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+
+  border: 1px solid #e2e8f0;
+
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+
+  transition: transform 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card p {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.stat-card h3 {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.total-card {
+  border-top: 4px solid #2563eb;
+}
+
+.total-card h3 {
+  color: #2563eb;
+}
+
+.active-card {
+  border-top: 4px solid #16a34a;
+}
+
+.active-card h3 {
+  color: #16a34a;
+}
+
+.closed-card {
+  border-top: 4px solid #dc2626;
+}
+
+.closed-card h3 {
+  color: #dc2626;
+}
+
+/* =========================================
+   COMPANY JOBS TABLE
+========================================= */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+.company-jobs-table {
+  width: 100%;
+  min-width: 1350px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.company-jobs-table th {
+  background-color: #0f172a;
+  color: white;
+  padding: 17px 13px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.company-jobs-table td {
+  padding: 18px 13px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  line-height: 1.6;
+  vertical-align: top;
+}
+
+.company-jobs-table tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.company-jobs-table tr:hover td {
+  background-color: #eff6ff;
+}
+
+.company-jobs-table td:nth-child(2) {
+  font-weight: 700;
+  color: #0f172a;
+  min-width: 150px;
+}
+
+.company-jobs-table td:nth-child(4) {
+  min-width: 180px;
+}
+
+.company-jobs-table td:nth-child(10) {
+  white-space: nowrap;
+}
+
+.company-jobs-table td:last-child {
+  min-width: 120px;
+}
+
+.company-jobs-table td[colspan] {
+  padding: 40px;
+  text-align: center;
+  color: #64748b;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.status-active,
+.status-closed {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-active {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.status-closed {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+/* =========================================
+   UPDATE AND DELETE BUTTONS
+========================================= */
+
+.update-details,
+.delete-details {
+  margin-bottom: 10px;
+}
+
+.update-details summary,
+.delete-details summary {
+  list-style: none;
+  cursor: pointer;
+  text-align: center;
+
+  padding: 8px 16px;
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.update-details summary {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.update-details summary:hover {
+  background-color: #2563eb;
+  color: white;
+}
+
+.delete-details summary {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.delete-details summary:hover {
+  background-color: #dc2626;
+  color: white;
+}
+
+/* =========================================
+   UPDATE JOB FORM
+========================================= */
+
+.update-details form {
+  width: 320px;
+  padding: 20px;
+  margin-top: 12px;
+
+  background-color: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.update-details form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 7px;
+}
+
+.update-details form input,
+.update-details form select,
+.update-details form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  font-size: 13px;
+  outline: none;
+  margin-bottom: 16px;
+}
+
+.update-details form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.update-details form br {
+  display: none;
+}
+
+.update-details form input:focus,
+.update-details form select:focus,
+.update-details form textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.update-details form button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.update-details form button:hover {
+  background-color: #1d4ed8;
+}
+
+/* =========================================
+   DELETE CONFIRMATION
+========================================= */
+
+.delete-details[open] {
+  min-width: 200px;
+  background-color: #fff1f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.delete-details p {
+  color: #991b1b;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.delete-details form button {
+  width: 100%;
+  padding: 10px;
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.delete-details form button:hover {
+  background-color: #b91c1c;
+}
+
+/* =========================================
+   ADD NEW JOB ROLE SECTION
+========================================= */
+
+.add-role-details {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+
+  border: 1px solid #e2e8f0;
+
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+.add-role-details > summary {
+  background-color: #2563eb;
+  color: white;
+  padding: 18px 24px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.add-role-details > summary:hover {
+  background-color: #1d4ed8;
+}
+
+.add-role-details > summary::after {
+  content: "+";
+  float: right;
+  font-size: 20px;
+}
+
+.add-role-details[open] > summary::after {
+  content: "−";
+}
+
+.add-role-details h2 {
+  padding: 25px 30px 0;
+  color: #0f172a;
+  font-size: 22px;
+}
+
+/* =========================================
+   ADD NEW JOB FORM
+========================================= */
+
+.add-role-details form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 30px;
+}
+
+.add-role-details form br {
+  display: none;
+}
+
+.add-role-details form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 9px;
+}
+
+.add-role-details form input,
+.add-role-details form select,
+.add-role-details form textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.add-role-details form input:focus,
+.add-role-details form select:focus,
+.add-role-details form textarea:focus {
+  background-color: white;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.add-role-details form input[readonly],
+.update-details form input[readonly] {
+  background-color: #e2e8f0;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.add-role-details form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.add-role-details form > div:nth-last-of-type(-n + 2) {
+  grid-column: 1 / -1;
+}
+
+.add-role-details form button {
+  grid-column: 1 / -1;
+  justify-self: start;
+
+  padding: 15px 28px;
+  border: none;
+  border-radius: 7px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-role-details form button:hover {
+  background-color: #1d4ed8;
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.bottom-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.bottom-navigation a {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 7px;
+  background-color: #0f172a;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.bottom-navigation a:last-child {
+  background-color: white;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.bottom-navigation a:hover {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* =========================================
+   TABLE SCROLLBAR
+========================================= */
+
+.table-container::-webkit-scrollbar {
+  height: 9px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background-color: #e2e8f0;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 10px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .sidebar {
+    width: 210px;
+    min-width: 210px;
+  }
+
+  .main-content {
+    padding: 25px;
+  }
+
+  .company-stats {
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    position: relative;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .main-content > h1 {
+    font-size: 23px;
+  }
+
+  .company-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .add-role-details form {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .bottom-navigation {
+    flex-direction: column;
+  }
+
+  .bottom-navigation a {
+    text-align: center;
+  }
+}
+/* Update and Delete Operations */
+
+.company-jobs-table .update-details,
+.company-jobs-table .delete-details {
+  margin-bottom: 8px;
+}
+
+.company-jobs-table .update-details > summary,
+.company-jobs-table .delete-details > summary {
+  display: block;
+  list-style: none;
+  text-align: center;
+  padding: 9px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Update Button */
+
+.company-jobs-table .update-details > summary {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.company-jobs-table .update-details > summary:hover {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* Delete Button */
+
+.company-jobs-table .delete-details > summary {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.company-jobs-table .delete-details > summary:hover {
+  background-color: #dc2626;
+  color: white;
+}
+
+/* Add New Job Role */
+
+.main-content > .add-role-details {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.main-content > .add-role-details > summary {
+  display: block;
+  list-style: none;
+  padding: 18px 24px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.main-content > .add-role-details > summary:hover {
+  background-color: #1d4ed8;
+}
+
+/* Remove Default Triangle */
+
+summary::-webkit-details-marker {
+  display: none;
+}
+    

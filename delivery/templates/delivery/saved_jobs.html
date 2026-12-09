@@ -1,0 +1,121 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Saved Jobs | JobNexa</title>
+    <link rel="stylesheet" href="{% static 'delivery/css/saved_jobs.css' %}">
+  </head>
+  <body>
+    <div class="nav-bar">
+      <div>
+        <h3 style="margin: 0; text-align: left">Saved Jobs(Bookmarks)</h3>
+        <small style="color: var(--text-muted)"
+          >Logged in as: {{ username }}</small
+        >
+      </div>
+      <div class="nav-links">
+        <a href="{% url 'job_seeker_home' username %}" class="btn-nav"
+          >Back TO Job Listings</a
+        >
+        <a href="{% url 'applied_jobs' username %}" class="btn-nav">MY APPLICATIONS</a>
+        <a
+          href="{% url 'signout' %}"
+          class="btn-nav">LOG OUT</a>
+      </div>
+    </div>
+
+    <h3>Bookmarked Job Notification ({{ saved_entries|length }})</h3>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Job Title & Company</th>
+          <th>Logo</th>
+          <th>Role & Skills</th>
+          <th>Location & Type</th>
+          <th>Experience & Openings</th>
+          <th>Salary Package</th>
+          <th>Deadline & Status</th>
+          <th>Operations</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in saved_entries %} {% with job=entry.job %}
+
+        <tr>
+          <td>
+            <strong>{{ job.job_title }}</strong><br />
+            <span>{{ job.company_name }}</span>
+          </td>
+
+          <td>
+            {% if job.company_logo %}
+            <img
+              src="{{ job.company_logo }}"
+              class="logo-thumb"
+              alt="{{ job.company_name }} logo"
+              width="50"
+            />
+            {% else %} No Logo {% endif %}
+          </td>
+
+          <td>
+            <strong>{{ job.job_role }}</strong><br />
+            <small> Skills: {{ job.required_skills|truncatechars:45 }} </small>
+          </td>
+
+          <td>
+            {{ job.job_location }}<br />
+            <span>{{ job.employment_type }}</span>
+          </td>
+
+          <td>
+            {{ job.experience_required }}<br />
+            <small>
+              {{ job.number_of_openings }} opening
+            </small>
+          </td>
+
+          <td>
+            <strong>{{ job.salary_package }}</strong>
+          </td>
+
+          <td>
+            <small> {{ job.application_deadline|default:"Ongoing" }} </small>
+            <br />
+            <span>{{ job.job_status }}</span>
+          </td>
+
+          <td style="white-space: nowrap">
+            <a href="{% url 'view_details' job.id username %}" class="btn">
+              View Details
+            </a>
+            <br />
+             {% if job.job_status == 'Active' %}
+                    <form method="POST" action="{% url 'apply_job' job.id username %}">
+    {% csrf_token %}
+    <button type="submit">Apply</button>
+</form>
+{% else %}
+
+    <button type="button" class="closed-btn" disabled>
+        Closed
+    </button>
+
+{% endif %}
+            <a href="{% url 'remove_saved_job' entry.id  username %}">Remove</a>
+          </td>
+        </tr>
+
+        {% endwith %} {% empty %}
+
+        <tr>
+          <td colspan="8">No saved jobs available.</td>
+        </tr>
+
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

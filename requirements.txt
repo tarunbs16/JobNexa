@@ -1,0 +1,2 @@
+Django version==6.0.3
+streamlit>=1.68.0,<2

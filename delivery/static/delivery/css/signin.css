@@ -1,0 +1,317 @@
+/* Global Styling */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Navigation Bar */
+
+header {
+  background-color: #0f172a;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+}
+
+.brand {
+  font-size: 32px;
+  font-weight: bold;
+  color: white;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: #60a5fa;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #cbd5e1;
+  font-size: 15px;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.nav-links .register-btn {
+  background-color: #2563eb;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 6px;
+}
+
+.register-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Main Container */
+
+.signin-container {
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 100px;
+  padding: 70px 8%;
+}
+
+/* Left Welcome Section */
+
+.welcome-section {
+  flex: 1;
+  max-width: 500px;
+}
+
+.subtitle {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #2563eb;
+  margin-bottom: 25px;
+}
+
+.welcome-section h1 {
+  font-size: 52px;
+  line-height: 1.2;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+}
+
+.welcome-section h1 span {
+  color: #2563eb;
+}
+
+.description {
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.features {
+  margin-top: 30px;
+}
+
+.features p {
+  color: #334155;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+/* Sign In Card */
+
+.signin-card {
+  flex: 1;
+  width: 100%;
+  max-width: 440px;
+
+  background-color: white;
+  padding: 40px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+.signin-card h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.form-description {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 35px;
+}
+
+/* Form Fields */
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #334155;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px;
+
+  font-size: 14px;
+  color: #0f172a;
+  background-color: white;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Common Button Styling */
+
+.signin-btn,
+.cancel-btn {
+  width: 100%;
+  padding: 14px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  border-radius: 6px;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+/* Sign In Button */
+
+.signin-btn {
+  background-color: #2563eb;
+  color: white;
+  border: 1px solid #2563eb;
+}
+
+.signin-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* Cancel Button */
+
+.cancel-btn {
+  margin-top: 12px;
+  background-color: white;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.cancel-btn:hover {
+  background-color: #f1f5f9;
+}
+
+/* Signup Link */
+
+.signup-link {
+  margin-top: 28px;
+  padding-top: 24px;
+
+  border-top: 1px solid #e2e8f0;
+
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #64748b;
+}
+
+.signup-link a {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.signup-link a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+
+footer {
+  background-color: #0f172a;
+  color: #94a3b8;
+  text-align: center;
+  padding: 24px;
+  font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+  .signin-container {
+    flex-direction: column;
+    gap: 40px;
+    padding: 50px 6%;
+  }
+
+  .welcome-section {
+    text-align: center;
+  }
+
+  .welcome-section h1 {
+    font-size: 40px;
+  }
+
+  .signin-card {
+    flex: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links .register-btn {
+    padding: 10px 15px;
+  }
+
+  .welcome-section h1 {
+    font-size: 32px;
+  }
+
+  .signin-card {
+    padding: 25px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+}

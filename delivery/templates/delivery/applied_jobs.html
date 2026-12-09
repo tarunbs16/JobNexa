@@ -1,0 +1,72 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Applications</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="{% static 'delivery/css/applied_jobs.css' %}">
+  </head>
+  <body>
+    <h2>My Applications</h2>
+
+    <p>Logged in as: {{ username }}</p>
+
+    <a href="{% url 'job_seeker_home' username %}"> Back To Job Listings </a>
+
+    <a href="{% url 'saved_jobs' username %}"> Saved Jobs </a>
+
+    <a href="{% url 'signout' %}" class="btn-nav">LOG OUT</a>
+        </div>
+    <h3>Total Applications: {{ applied_entries|length }}</h3>
+
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Job Title</th>
+          <th>Company</th>
+          <th>Job Role</th>
+          <th>Location</th>
+          <th>Salary Package</th>
+          <th>Applied Date</th>
+          <th>Status</th>
+          <th>Operations</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for entry in applied_entries %} {% with job=entry.job %}
+
+        <tr>
+          <td>{{ job.job_title }}</td>
+          <td>{{ job.company_name }}</td>
+          <td>{{ job.job_role }}</td>
+          <td>{{ job.job_location }}</td>
+          <td>{{ job.salary_package }}</td>
+          <td>{{ entry.applied_at }}</td>
+         <td>
+    <span class="application-status">
+        {{ entry.status }}
+    </span>
+</td>
+
+
+          <td>
+            <a href="{% url 'view_details' job.id username %}">
+              View Details
+            </a>
+          </td>
+        </tr>
+
+        {% endwith %} {% empty %}
+
+        <tr>
+          <td colspan="8">No applications available</td>
+        </tr>
+
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

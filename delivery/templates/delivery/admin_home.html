@@ -1,0 +1,162 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>JobNexa - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}" />
+  </head>
+
+  <body class="admin-body">
+    <div class="dashboard-container">
+      <!-- Sidebar -->
+
+      <aside class="sidebar">
+        <h1 class="brand">JobNexa</h1>
+
+        <p class="sidebar-heading">ADMIN PANEL</p>
+
+        <nav>
+          <a href="{% url 'admin_home' %}" class="active"> Dashboard </a>
+
+          <a href="{% url 'show_companies' %}"> Manage Companies </a>
+
+          <a href="{% url 'show_job' %}"> Show All Jobs </a>
+
+          <a href="{% url 'open_add_job' %}"> Post New Job </a>
+
+          <a href="{% url 'signout' %}"> Sign Out </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+
+      <main class="main-content">
+        <div class="dashboard-header">
+          <h1>Dashboard</h1>
+
+          <span>Admin Panel</span>
+        </div>
+
+        <div class="welcome-section">
+          <h2>Welcome, Admin</h2>
+
+          <p>Manage your recruitment activities in one place.</p>
+        </div>
+
+        <!-- Statistics Cards -->
+
+        <div class="stats-container">
+          <div class="stat-card companies-card">
+            <h3>Total Companies</h3>
+
+            <h2>{{ total_companies }}</h2>
+          </div>
+
+          <div class="stat-card jobs-card">
+            <h3>Total Jobs</h3>
+
+            <h2>{{ total_jobs }}</h2>
+          </div>
+
+          <div class="stat-card active-card">
+            <h3>Active Jobs</h3>
+
+            <h2>{{ active_jobs }}</h2>
+          </div>
+
+          <div class="stat-card closed-card">
+            <h3>Closed Jobs</h3>
+
+            <h2>{{ closed_jobs }}</h2>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+
+        <div class="dashboard-section">
+          <h2>Quick Actions</h2>
+
+          <div class="quick-actions">
+            <a href="{% url 'open_add_job' %}" class="primary-button">
+              + Post New Job
+            </a>
+
+            <a href="{% url 'show_companies' %}" class="secondary-button">
+              Manage Companies
+            </a>
+
+            <a href="{% url 'show_job' %}" class="secondary-button">
+              View All Jobs
+            </a>
+          </div>
+        </div>
+
+        <!-- Recent Jobs -->
+
+        <div class="dashboard-section">
+          <h2>Recent Job Notifications</h2>
+
+          <div class="table-container">
+            <table class="dashboard-table">
+              <tr>
+                <th>Sl No.</th>
+                <th>Company</th>
+                <th>Job Title</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Operations</th>
+              </tr>
+
+              {% for job in recent_jobs %}
+
+              <tr>
+                <td>{{ forloop.counter }}</td>
+
+                <td>{{ job.company_name }}</td>
+
+                <td>{{ job.job_title }}</td>
+
+                <td>{{ job.job_location }}</td>
+
+                <td>
+                  {% if job.job_status == "Active" %}
+
+                  <span class="status-active"> Active </span>
+
+                  {% else %}
+
+                  <span class="status-closed"> Closed </span>
+
+                  {% endif %}
+                </td>
+
+                <td>
+                  <a
+                    class="manage-link"
+                    href="{% url 'company_jobs' job.company_name %}"
+                  >
+                    View / Manage
+                  </a>
+                </td>
+              </tr>
+
+              {% empty %}
+
+              <tr>
+                <td colspan="6">No job notifications available</td>
+              </tr>
+
+              {% endfor %}
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

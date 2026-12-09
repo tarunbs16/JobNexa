@@ -1,0 +1,100 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>JobNexa | Sign In</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/signin.css' %}" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="brand">Job<span>Nexa.</span></div>
+
+        <div class="nav-links">
+          <a href="/">Home</a>
+
+          <a href="{% url 'open_signup' %}" class="register-btn"> Register </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="signin-container">
+      <!-- Left Section -->
+
+      <section class="welcome-section">
+        <p class="subtitle">YOUR CAREER WORKSPACE</p>
+
+        <h1>Your next opportunity <span>awaits.</span></h1>
+
+        <p class="description">
+          Sign in to discover new opportunities and continue your professional
+          journey.
+        </p>
+
+        <div class="features">
+          <p>✓ Discover career opportunities</p>
+          <p>✓ Access your saved jobs</p>
+          <p>✓ Track your applications</p>
+        </div>
+      </section>
+
+      <!-- Right Section -->
+
+      <section class="signin-card">
+        <h2>Welcome back</h2>
+
+        <p class="form-description">Sign in to your JobNexa account.</p>
+
+        <form action="{% url 'signin' %}" method="post">
+          {% csrf_token %}
+
+          <div class="form-group">
+            <label for="username">Username</label>
+
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Enter your username"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="signin-btn">Sign In</button>
+
+          <button type="reset" class="cancel-btn">Cancel</button>
+        </form>
+
+        <div class="signup-link">
+          Don't have an account?
+
+          <a href="{% url 'open_signup' %}"> Create account </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 JobNexa. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

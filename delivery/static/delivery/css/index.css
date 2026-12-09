@@ -1,0 +1,390 @@
+/* Global styling */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: #14233b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Navigation bar */
+
+header {
+  background-color: white;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+}
+
+.brand {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.brand span {
+  color: #2563eb;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: #334155;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.nav-links a:hover {
+  color: #2563eb;
+}
+
+.nav-links .register-btn {
+  background-color: #1646a0;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 6px;
+}
+
+.nav-links .register-btn:hover {
+  background-color: #123779;
+  color: white;
+}
+
+/* Hero section */
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 70px;
+  padding: 100px 8%;
+  min-height: 550px;
+  background-color: #f8fafc;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.subtitle {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: 58px;
+  line-height: 1.2;
+  letter-spacing: -2px;
+  font-weight: 750;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: #2563eb;
+}
+
+.description {
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1.9;
+  max-width: 540px;
+}
+
+/* Hero buttons */
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 15px 30px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: 0.25s;
+}
+
+.primary-btn {
+  background-color: #1646a0;
+  color: white;
+  border: 1px solid #1646a0;
+}
+
+.primary-btn:hover {
+  background-color: #123779;
+}
+
+.secondary-btn {
+  color: #1646a0;
+  background-color: transparent;
+  border: 1px solid #1646a0;
+}
+
+.secondary-btn:hover {
+  background-color: #eff6ff;
+}
+
+/* Opportunity card */
+
+.opportunity-card {
+  flex: 0.8;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 35px;
+
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.06);
+}
+
+.opportunity-card h2 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.opportunity-card > p {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+/* Individual features */
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.feature:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.feature-number {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.feature h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.feature p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Bottom highlights */
+
+.highlights {
+  display: flex;
+  justify-content: space-evenly;
+  text-align: center;
+  padding: 45px 8%;
+  border-top: 1px solid #e2e8f0;
+}
+
+.highlights div {
+  flex: 1;
+}
+
+.highlights div:not(:last-child) {
+  border-right: 1px solid #e2e8f0;
+}
+
+.highlights h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.highlights p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Footer */
+
+footer {
+  background-color: #14233b;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 24px;
+  font-size: 13px;
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 60px 6%;
+    gap: 40px;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  .navbar {
+    padding: 20px 6%;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 24px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .nav-links .register-btn {
+    padding: 10px 14px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+
+  .opportunity-card {
+    padding: 22px;
+  }
+
+  .highlights {
+    padding: 30px 10px;
+  }
+
+  .highlights h3 {
+    font-size: 16px;
+  }
+
+  .highlights p {
+    font-size: 11px;
+  }
+}
+
+* {
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+header {
+  background-color: #0f172a;
+  border-bottom: none;
+}
+
+.brand {
+  color: white;
+}
+
+.brand span {
+  color: #60a5fa;
+}
+
+.nav-links a {
+  color: #cbd5e1;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.hero {
+  background-color: #f1f5f9;
+}
+
+.primary-btn,
+.nav-links .register-btn {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.primary-btn:hover,
+.nav-links .register-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.secondary-btn {
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+.feature-number {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.highlights {
+  background-color: white;
+}
+
+footer {
+  background-color: #0f172a;
+}

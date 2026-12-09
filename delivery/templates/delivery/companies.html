@@ -1,0 +1,131 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>JobNexa - Manage Companies</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}?v=2" />
+  </head>
+
+  <body class="admin-body">
+    <div class="dashboard-container">
+      <!-- Sidebar -->
+
+      <aside class="sidebar">
+        <h1 class="brand">JobNexa</h1>
+
+        <p class="sidebar-heading">ADMIN PANEL</p>
+
+        <nav>
+          <a href="{% url 'admin_home' %}"> Dashboard </a>
+
+          <a href="{% url 'show_companies' %}" class="active">
+            Manage Companies
+          </a>
+
+          <a href="{% url 'show_job' %}"> Show All Jobs </a>
+
+          <a href="{% url 'open_add_job' %}"> Post New Job </a>
+
+          <a href="{% url 'signout' %}"> Sign Out </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+
+      <main class="main-content">
+        <div class="dashboard-header">
+          <h1>Manage Companies</h1>
+
+          <span>Admin Panel</span>
+        </div>
+
+        <div class="welcome-section">
+          <h2>Company Directory</h2>
+
+          <p>Manage companies and their job opportunities.</p>
+        </div>
+
+        <!-- Total Companies -->
+
+        <div class="company-total">
+          <h3>Total Companies</h3>
+
+          <h2>{{ total_companies }}</h2>
+        </div>
+
+        <!-- Company Cards -->
+
+        <div class="company-grid">
+          {% for company in companies %}
+
+          <div class="company-card">
+            <div class="company-card-header">
+              <div class="company-avatar">
+                {{ company.company_name|first|upper }}
+              </div>
+
+              <div>
+                <h2>{{ company.company_name }}</h2>
+
+                <p>Recruitment Management</p>
+              </div>
+            </div>
+
+            <!-- Company Statistics -->
+
+            <div class="company-stats">
+              <div class="company-stat">
+                <h3 class="total-number">{{ company.total_roles }}</h3>
+
+                <p>Total Roles</p>
+              </div>
+
+              <div class="company-stat">
+                <h3 class="active-number">{{ company.active_jobs }}</h3>
+
+                <p>Active Jobs</p>
+              </div>
+
+              <div class="company-stat">
+                <h3 class="closed-number">{{ company.closed_jobs }}</h3>
+
+                <p>Closed Jobs</p>
+              </div>
+            </div>
+
+            <a
+              class="company-manage-button"
+              href="{% url 'company_jobs' company.company_name %}"
+            >
+              View / Manage
+            </a>
+          </div>
+
+          {% empty %}
+
+          <div class="dashboard-section">
+            <h2>No Companies Available</h2>
+
+            <p>Post a job to add a company.</p>
+
+            <a href="{% url 'open_add_job' %}" class="primary-button">
+              + Post New Job
+            </a>
+          </div>
+
+          {% endfor %}
+        </div>
+
+        <a href="{% url 'admin_home' %}" class="secondary-button">
+          Back to Dashboard
+        </a>
+      </main>
+    </div>
+  </body>
+</html>

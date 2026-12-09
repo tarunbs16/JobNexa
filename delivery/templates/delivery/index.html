@@ -1,0 +1,111 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>JobNexa | Find Your Next Opportunity</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/index.css' %}" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="brand">Job<span>Nexa.</span></div>
+
+        <div class="nav-links">
+          <a href="/">Home</a>
+
+          <a href="{% url 'open_signin' %}"> Sign In </a>
+
+          <a href="{% url 'open_signup' %}" class="register-btn"> Register </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="subtitle">YOUR NEXT CAREER MOVE</p>
+
+          <h1>
+            Find the right job.<br />
+            Build your <span>future.</span>
+          </h1>
+
+          <p class="description">
+            Discover career opportunities, connect with leading companies and
+            manage your job applications — all in one place.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="{% url 'open_signup' %}" class="primary-btn">
+              Get Started &rarr;
+            </a>
+
+            <a href="{% url 'open_signin' %}" class="secondary-btn">
+              Sign In
+            </a>
+          </div>
+        </div>
+
+        <div class="opportunity-card">
+          <h2>Explore opportunities</h2>
+
+          <p>Take the next step in your career</p>
+
+          <div class="feature">
+            <div class="feature-number">01</div>
+
+            <div>
+              <h3>Discover Jobs</h3>
+              <p>Find roles that match your skills</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-number">02</div>
+
+            <div>
+              <h3>Save Opportunities</h3>
+              <p>Bookmark your preferred jobs</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="feature-number">03</div>
+
+            <div>
+              <h3>Track Applications</h3>
+              <p>Manage your career journey</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="highlights">
+        <div>
+          <h3>Discover</h3>
+          <p>Career opportunities</p>
+        </div>
+
+        <div>
+          <h3>Connect</h3>
+          <p>Leading companies</p>
+        </div>
+
+        <div>
+          <h3>Grow</h3>
+          <p>Build your career</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 JobNexa. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

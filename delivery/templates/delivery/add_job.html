@@ -1,0 +1,208 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adding Job Details</title>
+    <link rel="stylesheet" href="{% static 'delivery/css/add_job.css' %}">
+  </head>
+  <body>
+    <h1>New Job Notification</h1>
+    <p>Fill in all details to publish a new job opportunity for candidates</p>
+    {% if messages %}
+
+    {% for message in messages %}
+
+        <div class="success-message">
+
+            <div>
+                <strong>Job Posted Successfully!</strong>
+
+                <p>{{ message }}</p>
+
+                <small>You can now post another job notification.</small>
+            </div>
+
+            <button type="button"
+                    onclick="this.parentElement.remove()">
+                &times;
+            </button>
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+    <form method="post" action="{% url 'add_job' %}">
+      {% csrf_token %}
+
+      <div>
+        <label for="job_title">Job Title *</label>
+        <input
+          type="text"
+          id="job_title"
+          name="job_title"
+          placeholder="e.g. ..."
+          required
+        />
+      </div>
+      <br /><br />
+
+      <div>
+        <label for="company_name">Company Name *</label>
+        <input
+          type="text"
+          id="company_name"
+          name="company_name"
+          placeholder="Enter Company Name"
+          required/>
+      </div>
+      <br /><br />
+      <div>
+        <label for="job_role">Job Role *</label>
+        <input
+          type="text"
+          id="job_role"
+          name="job_role"
+          placeholder="e.g. Backend Developer / Cloud Engineer"
+          required
+        />
+      </div>
+      <br /><br />
+      <div>
+        <label for="employment_type">Employment Type *</label>
+        <select id="employment_type" name="employment_type" required>
+          <option value="Full-Time" selected>Full-Time</option>
+          <option value="Part-Time">Part-Time</option>
+          <option value="Internship">Internship</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="experience_required">Experience Required *</label>
+        <input
+          type="text"
+          id="experience_required"
+          name="experience_required"
+          placeholder="e.g. 0-2 years, Fresher, 3+ years"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="job_location">Job Location *</label>
+        <input
+          type="text"
+          id="job_location"
+          name="job_location"
+          placeholder="e.g. Bangalore, Remote, Hyderabad"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="salary_package">Salary / Package *</label>
+        <input
+          type="text"
+          id="salary_package"
+          name="salary_package"
+          placeholder="e.g. ₹8,00,000 - ₹12,00,000"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="number_of_openings">Number of Openings *</label>
+        <input
+          type="number"
+          id="number_of_openings"
+          name="number_of_openings"
+          placeholder="3"
+          min="1"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="application_deadline">Application Deadline *</label>
+        <input
+          type="date"
+          id="application_deadline"
+          name="application_deadline"
+             min="{% now 'Y-m-d' %}"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="job_status">Job Status *</label>
+        <select id="job_status" name="job_status" required>
+          <option value="Active" selected>Active</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="required_skills">Required Skills *</label>
+        <input
+          type="text"
+          id="required_skills"
+          name="required_skills"
+          placeholder="e.g. Python, Django, REST APIs"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="apply_link">Apply Link *</label>
+        <input
+          type="url"
+          id="apply_link"
+          name="apply_link"
+          placeholder="https://careers.company.com"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="company_logo">Company Logo / Banner URL</label>
+        <input
+          type="url"
+          id="company_logo"
+          name="company_logo"
+          placeholder="https://images.unsplash.com/..."
+        />
+      </div>
+
+      <div>
+        <label for="job_description">Job Description *</label>
+        <textarea
+          id="job_description"
+          name="job_description"
+          rows="4"
+          placeholder="Detail the responsibilities, qualifications, and day-to-day duties..."
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit">Post Job Notification</button>
+    </form>
+
+    <a href="{% url 'admin_home' %}">Back to Admin Dashboard</a>
+    
+    <script>
+
+    setTimeout(function() {
+
+        let message = document.querySelector(".success-message");
+
+        if (message) {
+            message.remove();
+        }
+
+    }, 5000);
+
+</script>
+  </body>
+</html>

@@ -1,0 +1,376 @@
+/* =====================================
+   GLOBAL STYLING
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --dark: #0f172a;
+  --background: #f1f5f9;
+  --white: #ffffff;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--dark);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =====================================
+   NAVIGATION BAR
+===================================== */
+
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 20px;
+  padding: 25px 35px;
+
+  background-color: var(--dark);
+  color: white;
+
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+.nav-bar h3 {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.nav-bar small {
+  display: inline-block;
+  margin-top: 8px;
+
+  font-size: 13px;
+  color: #94a3b8 !important;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* =====================================
+   NAVIGATION BUTTONS
+===================================== */
+
+.btn-nav {
+  display: inline-block;
+
+  padding: 12px 18px;
+
+  background-color: #1e293b;
+  color: white;
+
+  border: 1px solid #475569;
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.btn-nav:hover {
+  background-color: #334155;
+}
+
+/* My Applications Button */
+
+.nav-links a:nth-child(2) {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.nav-links a:nth-child(2):hover {
+  background-color: var(--primary-hover);
+}
+
+/* Logout Button */
+
+.nav-links a:last-child {
+  background-color: #dc2626;
+  border-color: #dc2626;
+}
+
+.nav-links a:last-child:hover {
+  background-color: #b91c1c;
+}
+
+/* =====================================
+   BOOKMARKED JOBS COUNT CARD
+===================================== */
+
+body > h3 {
+  background-color: white;
+
+  margin: 30px 35px;
+  padding: 22px;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+/* =====================================
+   SAVED JOBS TABLE
+===================================== */
+
+table {
+  width: calc(100% - 70px);
+
+  margin: 0 35px 35px;
+
+  background-color: white;
+
+  border-collapse: collapse;
+  border: none;
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* =====================================
+   TABLE HEADER
+===================================== */
+
+thead {
+  background-color: var(--dark);
+  color: white;
+}
+
+th {
+  padding: 18px 15px;
+
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+
+  border: none;
+}
+
+/* =====================================
+   TABLE ROWS
+===================================== */
+
+td {
+  padding: 20px 15px;
+
+  font-size: 14px;
+  line-height: 1.8;
+
+  vertical-align: middle;
+
+  border: none;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+tbody tr:hover {
+  background-color: #eff6ff;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =====================================
+   JOB INFORMATION
+===================================== */
+
+td strong {
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+td span,
+td small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* =====================================
+   COMPANY LOGO
+===================================== */
+
+.logo-thumb {
+  width: 55px;
+  height: 55px;
+
+  object-fit: contain;
+  padding: 5px;
+
+  background-color: white;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* =====================================
+   OPERATIONS BUTTONS
+===================================== */
+
+td:last-child a,
+td:last-child button {
+  display: inline-block;
+
+  width: 115px;
+  padding: 8px 12px;
+  margin: 4px 0;
+
+  text-align: center;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  border: none;
+  border-radius: 5px;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* View Details Button */
+
+td:last-child a.btn {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+td:last-child a.btn:hover {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* Apply Now Button */
+
+td:last-child a[href*="apply_job"],
+td:last-child button[type="submit"] {
+  background-color: var(--primary);
+  color: white;
+}
+
+td:last-child a[href*="apply_job"]:hover,
+td:last-child button[type="submit"]:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Apply Form */
+
+td:last-child form {
+  margin: 0;
+  padding: 0;
+
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Remove Button */
+
+td:last-child a[href*="remove_saved_job"] {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+td:last-child a[href*="remove_saved_job"]:hover {
+  background-color: #dc2626;
+  color: white;
+}
+
+/* =====================================
+   EMPTY TABLE MESSAGE
+===================================== */
+
+td[colspan="8"] {
+  text-align: center;
+
+  padding: 50px;
+
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+  body {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 1000px;
+    margin: 0 20px 25px;
+    width: calc(100% - 40px);
+  }
+
+  body > h3 {
+    margin: 25px 20px;
+  }
+
+  .nav-bar {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .nav-bar h3 {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .btn-nav {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  body > h3 {
+    margin: 20px 15px;
+    padding: 18px;
+    font-size: 17px;
+  }
+
+  table {
+    margin: 0 15px 20px;
+  }
+}

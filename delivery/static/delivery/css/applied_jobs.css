@@ -1,0 +1,310 @@
+/* =====================================
+   GLOBAL STYLING
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+
+  min-height: 100vh;
+  padding: 35px;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =====================================
+   PAGE HEADING
+===================================== */
+
+h2 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+body > p {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+/* =====================================
+   NAVIGATION BUTTONS
+===================================== */
+
+body > a {
+  display: inline-block;
+
+  padding: 12px 20px;
+  margin-right: 10px;
+  margin-bottom: 25px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  border-radius: 6px;
+
+  transition: 0.2s ease;
+}
+
+/* Back To Job Listings */
+
+body > a:nth-of-type(1) {
+  background-color: #0f172a;
+  color: white;
+}
+
+body > a:nth-of-type(1):hover {
+  background-color: #334155;
+}
+
+/* Saved Jobs */
+
+body > a:nth-of-type(2) {
+  background-color: #2563eb;
+  color: white;
+}
+
+body > a:nth-of-type(2):hover {
+  background-color: #1d4ed8;
+}
+
+/* Logout Button */
+
+body > a.btn-nav {
+  background: #dc2626 !important;
+  color: white;
+
+  border: 1px solid #dc2626 !important;
+}
+
+body > a.btn-nav:hover {
+  background: #b91c1c !important;
+}
+
+/* =====================================
+   TOTAL APPLICATIONS CARD
+===================================== */
+
+h3 {
+  background-color: white;
+
+  padding: 22px;
+  margin-bottom: 30px;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+}
+
+/* =====================================
+   APPLICATIONS TABLE
+===================================== */
+
+table {
+  width: 100%;
+
+  background-color: white;
+
+  border-collapse: collapse;
+  border: none;
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* =====================================
+   TABLE HEADER
+===================================== */
+
+thead {
+  background-color: #0f172a;
+  color: white;
+}
+
+th {
+  padding: 18px 15px;
+
+  text-align: left;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  border: none;
+}
+
+/* =====================================
+   TABLE ROWS
+===================================== */
+
+td {
+  padding: 22px 15px;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  vertical-align: middle;
+
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+tbody tr:hover {
+  background-color: #eff6ff;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Job Title */
+
+td:first-child {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Company Name */
+
+td:nth-child(2) {
+  color: #475569;
+}
+
+/* Salary Package */
+
+td:nth-child(5) {
+  font-weight: 600;
+}
+
+/* Applied Date */
+
+td:nth-child(6) {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* =====================================
+   APPLICATION STATUS
+===================================== */
+
+td:nth-child(7) {
+  color: #15803d;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* =====================================
+   VIEW DETAILS BUTTON
+===================================== */
+
+td:last-child a {
+  display: inline-block;
+
+  background-color: #dbeafe;
+  color: #2563eb;
+
+  padding: 9px 15px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-align: center;
+  white-space: nowrap;
+
+  border-radius: 5px;
+
+  transition: 0.2s ease;
+}
+
+td:last-child a:hover {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* =====================================
+   EMPTY APPLICATIONS MESSAGE
+===================================== */
+
+td[colspan="8"] {
+  padding: 50px;
+
+  text-align: center;
+
+  font-size: 15px;
+  font-weight: normal;
+
+  color: #64748b;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+  body {
+    padding: 25px;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 950px;
+  }
+
+  h2 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 18px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 18px;
+    padding: 18px;
+  }
+
+  body > a {
+    padding: 10px 14px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+}
+.application-status {
+  display: inline-block;
+
+  background-color: #dcfce7;
+  color: #15803d;
+
+  padding: 5px 12px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  border-radius: 20px;
+}
