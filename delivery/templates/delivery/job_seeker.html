@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Job Seeker Dashboard | JobNexa</title>
-    <link rel="stylesheet" href="{% static 'delivery/css/job_seeker.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/job_seeker.css' %}?v=1">
 </head>
 <body>
     <div class="nav-bar">
@@ -16,6 +16,9 @@
         <div class="nav-links">
             <a href="{% url 'saved_jobs' username %}" class="btn-nav">SAVED JOBS</a>
             <a href="{% url 'applied_jobs' username %}" class="btn-nav">MY APPLICATIONS</a>
+            <a href="{% url 'live_jobs' username %}"  class="live-jobs-btn">
+ 🌐 Explore Live Jobs
+</a>
             <a href="{% url 'signout' %}" class="btn-nav"
 style="background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%); border-color: #b91c1c;">LOG OUT</a>
         </div>
@@ -152,5 +155,6 @@ style="background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%); border-col
         </tbody>
     </table>
     </div>
+    {% include 'delivery/chatbot.html' %}
 </body>
 </html>

@@ -315,3 +315,58 @@ footer {
     font-size: 14px;
   }
 }
+/* Sign In Error Message */
+
+.error-message {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    color: #b91c1c;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 8px;
+    animation: slideDown 0.3s ease;
+}
+
+.error-message strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.error-message p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    color: #b91c1c;
+}
+
+.close-message {
+    background: transparent;
+    border: none;
+    color: #b91c1c;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.close-message:hover {
+    color: #7f1d1d;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

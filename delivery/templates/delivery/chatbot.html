@@ -1,0 +1,103 @@
+{% load static %}
+
+<link rel="stylesheet"
+      href="{% static 'delivery/css/chatbot.css' %}">
+
+<!-- Floating Chatbot Button -->
+
+<button type="button"
+        id="chatbot-toggle"
+        class="chatbot-toggle"
+        aria-label="Open AI Assistant">
+    💬
+</button>
+
+<!-- Chatbot Container -->
+
+<div class="chatbot-container" id="chatbot-container">
+
+    <!-- Chatbot Header -->
+
+    <div class="chatbot-header">
+
+        <div class="chatbot-avatar">🤖</div>
+
+        <div class="chatbot-heading">
+            <h3>JobNexa AI</h3>
+            <p>Personal Career Assistant</p>
+        </div>
+
+        <button type="button"
+                id="close-chatbot"
+                class="close-chatbot"
+                aria-label="Close chatbot">
+            &times;
+        </button>
+
+    </div>
+
+    <!-- Chat Messages -->
+
+    <div class="chatbot-messages"
+         id="chatbot-messages"
+         aria-live="polite">
+
+        <div class="chat-message bot-message">
+            Hello! 👋 I'm your JobNexa AI Assistant.
+
+            How can I help you with your career today?
+        </div>
+
+    </div>
+
+    <!-- Suggested Questions -->
+
+    <div class="chatbot-suggestions">
+
+        <button type="button"
+                class="suggestion-btn">
+            Interview tips
+        </button>
+
+        <button type="button"
+                class="suggestion-btn">
+            Career roadmap
+        </button>
+
+        <button type="button"
+                class="suggestion-btn">
+            Required skills
+        </button>
+
+    </div>
+
+    <!-- Chatbot Form -->
+
+    <form id="chatbot-form"
+          action="{% url 'chatbot_response' %}"
+          method="POST">
+
+        {% csrf_token %}
+
+        <input type="text"
+               id="chatbot-input"
+               name="question"
+               placeholder="Ask me anything..."
+               autocomplete="off"
+               maxlength="1000"
+               required>
+
+        <button type="submit"
+                id="send-button">
+            Send
+        </button>
+
+    </form>
+
+    <div class="chatbot-footer">
+        Powered by Llama 3.2 | JobNexa AI
+    </div>
+
+</div>
+
+<script src="{% static 'delivery/js/chatbot.js' %}"></script>

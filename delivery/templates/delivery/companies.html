@@ -9,7 +9,7 @@
 
     <title>JobNexa - Manage Companies</title>
 
-    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}?v=2" />
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}?v=7" />
   </head>
 
   <body class="admin-body">
@@ -17,10 +17,11 @@
       <!-- Sidebar -->
 
       <aside class="sidebar">
-        <h1 class="brand">JobNexa</h1>
+       <h1 class="brand">Job<span>Nexa.</span></h1>
 
-        <p class="sidebar-heading">ADMIN PANEL</p>
+<p class="brand-subtitle">ADMIN WORKSPACE</p>
 
+<p class="sidebar-heading">MANAGEMENT</p>
         <nav>
           <a href="{% url 'admin_home' %}"> Dashboard </a>
 
@@ -29,10 +30,15 @@
           </a>
 
           <a href="{% url 'show_job' %}"> Show All Jobs </a>
+          <a href="{% url 'manage_applications' %}">
+    Manage Applications
+</a>
 
           <a href="{% url 'open_add_job' %}"> Post New Job </a>
 
-          <a href="{% url 'signout' %}"> Sign Out </a>
+        <a href="{% url 'signout' %}" class="logout-link">
+    Sign Out
+</a>
         </nav>
       </aside>
 

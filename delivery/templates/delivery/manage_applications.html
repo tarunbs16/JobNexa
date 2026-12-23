@@ -1,0 +1,166 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>JobNexa | Manage Applications</title>
+    <link rel="stylesheet" href="{% static 'delivery/css/manage_applications.css' %}?v=3">
+
+</head>
+
+<body>
+
+    <h1>Manage Applications</h1>
+
+    <p>View and manage candidates who have applied for jobs.</p>
+
+    <a href="{% url 'admin_home' %}">
+        Back to Dashboard
+    </a>
+    {% if messages %}
+    {% for message in messages %}
+
+        <div class="{{ message.tags }}-message">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+{% endif %}
+
+    <div class="application-stats">
+
+        <div class="stat-card">
+            <h3>Total Applications</h3>
+            <h2>{{ total_applications }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Applicants</h3>
+            <h2>{{ total_applicants }}</h2>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+
+            <tr>
+                <th>Sl No</th>
+                <th>Applicant Name</th>
+                <th>Email</th>
+                <th>Mobile Number</th>
+                <th>Company Name</th>
+                <th>Job Title</th>
+                <th>Job Role</th>
+                <th>Location</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>Update Status</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for application in applications %}
+
+            <tr>
+
+                <td>{{ forloop.counter }}</td>
+
+                <td>{{ application.customer.username }}</td>
+
+                <td>{{ application.customer.email }}</td>
+
+                <td>{{ application.customer.mobile }}</td>
+
+                <td>{{ application.job.company_name }}</td>
+
+                <td>{{ application.job.job_title }}</td>
+
+                <td>{{ application.job.job_role }}</td>
+
+                <td>{{ application.job.job_location }}</td>
+
+                <td>
+                    {{ application.applied_at|date:"d M Y" }}
+                </td>
+
+     <td>
+    <span class="status-{{ application.status|slugify }}">
+        {{ application.status }}
+    </span>
+</td>
+<td>
+    <form method="POST"
+          action="{% url 'update_application_status' application.id %}">
+
+        {% csrf_token %}
+
+        <select name="status" required>
+
+            <option value="Submitted"
+                {% if application.status == 'Submitted' %}
+                    selected
+                {% endif %}>
+                Submitted
+            </option>
+
+            <option value="Under Review"
+                {% if application.status == 'Under Review' %}
+                    selected
+                {% endif %}>
+                Under Review
+            </option>
+
+            <option value="Shortlisted"
+                {% if application.status == 'Shortlisted' %}
+                    selected
+                {% endif %}>
+                Shortlisted
+            </option>
+
+            <option value="Rejected"
+                {% if application.status == 'Rejected' %}
+                    selected
+                {% endif %}>
+                Rejected
+            </option>
+
+        </select>
+
+        <button type="submit" class="update-status-btn">
+            Update
+        </button>
+
+    </form>
+</td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="10">
+                    No applications received yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+</div>
+</body>
+
+</html>

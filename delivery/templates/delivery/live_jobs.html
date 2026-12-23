@@ -1,0 +1,101 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JobNexa | Live Jobs</title>
+    <link rel="stylesheet" href="{% static 'delivery/css/live_jobs.css' %}">
+</head>
+
+<body>
+
+    <h1>Explore Live Job Opportunities</h1>
+
+    <p>Welcome, {{ username }}</p>
+
+    <a href="{% url 'job_seeker_home' username %}">
+        Back to Job Listings
+    </a>
+
+    <h3>Total Fetched Jobs: {{ jobs|length }}</h3>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>Sl No</th>
+                <th>Job Title</th>
+                <th>Company Name</th>
+                <th>Location</th>
+                <th>Work Mode</th>
+                <th>Skills / Tags</th>
+                <th>Job Type</th>
+                <th>Operations</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for job in jobs %}
+
+            <tr>
+                <td>{{ forloop.counter }}</td>
+
+                <td>{{ job.title }}</td>
+
+                <td>{{ job.company_name }}</td>
+
+                <td>{{ job.location }}</td>
+
+                <td>
+                    {% if job.remote %}
+                        Remote
+                    {% else %}
+                        Non-Remote
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% for tag in job.tags %}
+                        {{ tag }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+
+                <td>
+                    {% for type in job.job_types %}
+                        {{ type }}
+                    {% empty %}
+                        Not Specified
+                    {% endfor %}
+                </td>
+
+                <td>
+                    <a href="{{ job.url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View / Apply
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="8">
+                    No job opportunities available.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>

@@ -69,4 +69,15 @@ class AppliedJob(models.Model):
 
     applied_at = models.DateTimeField(auto_now_add=True)
 
-    status = models.CharField(max_length=50, default='Applied')
+    STATUS_CHOICES = (
+    ('Submitted', 'Submitted'),
+    ('Under Review', 'Under Review'),
+    ('Shortlisted', 'Shortlisted'),
+    ('Rejected', 'Rejected')
+ )
+
+    status = models.CharField(
+    max_length=50,
+    choices=STATUS_CHOICES,
+    default='Submitted'
+)
